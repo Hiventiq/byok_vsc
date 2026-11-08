@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+**This local folder `/Users/m5/hiventiq/projects/byok/byok_vsc` is GitHub repo
+`Hiventiq/byok_vsc`** (its master copy; the folder is also tracked inside GitHub
+repos `Hiventiq/byok` and `Hiventiq/hive`). Its git dir lives outside the folder:
+`git --git-dir=<projects>/_tmp/git/byok_vsc.git`.
+
 Guidance for working in this repo: BYOK for VS Code (Claude Code and Codex account
 switcher). See `README.md` for what it does and how to release.
 
