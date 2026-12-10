@@ -20,6 +20,31 @@ Standalone: one extension, no service, no Python, no database.
   tool, in your sidebar order, that has room when the active one hits a
   threshold, with a cooldown. See "Which account auto-switch picks" below.
 
+## Español
+
+**BYOK** (de Hiventiq) te permite cambiar entre tus cuentas de Claude Code y Codex sin salir de
+VS Code. Es una sola extensión: no necesita ningún servicio, ni Python, ni base de datos.
+
+- **Barra de estado**: muestra la cuenta activa y su uso actual, un elemento por herramienta
+  (Claude; Codex aparece cuando tienes una sesión de Codex). Haz clic para cambiar de cuenta.
+  Se vuelve ámbar cerca del límite y roja cuando una sesión ya no es válida.
+- **Barra lateral** ("Hiventiq BYOK" en el Explorador): todas tus cuentas con barras de uso y
+  cuentas regresivas hasta el reinicio, agrupadas por herramienta si usas las dos.
+- **Cambio automático** (desactivado por defecto): cuando la cuenta activa alcanza un umbral
+  de uso, la extensión pasa a la primera cuenta guardada de la misma herramienta, en el orden de
+  tu barra lateral, que todavía tenga margen. Hay un tiempo de espera entre cambios.
+- **Nombres y orden**: con el lápiz le pones un nombre corto a cada cuenta, y con las flechas
+  eliges el orden en que el cambio automático las prueba.
+
+Cómo funciona: la extensión lee y escribe los archivos de inicio de sesión que las propias CLI de
+Claude Code y Codex guardan en tu equipo, y consulta los mismos puntos de uso que esas
+herramientas. Tus sesiones nunca salen de tu equipo: se guardan en el SecretStorage de VS Code.
+
+> **No oficial.** No está afiliada, respaldada ni patrocinada por Anthropic ni por OpenAI.
+> "Claude" es una marca de Anthropic; "Codex" y "ChatGPT" son marcas de OpenAI. Los puntos de
+> uso que consulta no son oficiales y pueden cambiar sin aviso. Revisa los términos de cada
+> proveedor para tu plan antes de cambiar de cuenta.
+
 ## Display style
 
 The paint icon in the Hiventiq BYOK title bar (**Choose Display Style**) picks how

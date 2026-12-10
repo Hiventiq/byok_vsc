@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- New extension icon: the gold honeycomb BYOK badge, transparent outside the ring.
+- The Marketplace page gains a Spanish section ("Español") explaining what the extension does.
+- No change to how the extension works.
+
 ## 0.4.1
 
 - The status bar hover now matches the tree hover: the same usage bars for every account of

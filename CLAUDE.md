@@ -28,7 +28,12 @@ Both read machine settings (git dir, token file, personal strings to refuse) fro
 `scripts/local.ps1`, which is git-ignored; see `scripts/local.example.ps1`. A release always
 follows a push: bump `version` and add its `CHANGELOG.md` section in the change you push.
 
-## Rule: Sonar must pass before code lands on `main`
+## Rule: Sonar must pass before code lands on `main` (SONAR OFF since 2026-12-05)
+
+**Sonar is switched off by default (owner, 2026-12-05).** `scripts/lib.ps1` makes no Sonar calls and does not require the
+"SonarCloud Code Analysis" check unless `SONAR_ENABLED=1` is set (or `$script:SonarEnabled = $true` in `scripts/local.ps1`).
+The rule below applies only when it is switched on. The GitHub App and the SonarCloud project are untouched, so it can be
+turned back on; if the GitHub required-check list still names "SonarCloud Code Analysis", remove it there too.
 
 SonarCloud (project `Hiventiq_byok_vsc`, free for this public repo) runs on every push and
 pull request. Its **Quality Gate must be green before anything reaches `main`**, and before
@@ -79,3 +84,17 @@ See "Releasing" in `README.md`. Bump `version` and add a `## <version>` section 
 Logins never leave the machine and must never be logged, committed or put in a test fixture:
 test data uses fake `@x.com` addresses and fake tokens only. Do not add telemetry or any
 network call beyond the Anthropic and OpenAI endpoints already used.
+
+## Session name (owner rule, 2026-11-24)
+
+**The first thing you do in every session, before any other work, is define your session name.**
+The owner uses it to refer to you, and other sessions use it to reach you (`SendMessage` / `ListAgents`).
+
+1. Pick `<project>-<task>`, lowercase, hyphens, short (for example `orchestrator-run-bounds`,
+   `wagls-test-on-m5`). List `Z:\hiventiq\_tmp\claims\*.md` first; if a non-stale claim already has your
+   name, add a suffix (`-2`).
+2. Make the first line of your first reply `Session name: <name>`.
+3. Put `name: <name>` in your claim file (`_tmp/claims/<session-id>.md`, see
+   `coding_standards/standards/concurrent-sessions.md`).
+4. Answer to that name for the whole session. Keep it unless the owner renames you, then use the new one.
+   Subagents you start get `<your-name>-<job>`.

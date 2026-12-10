@@ -9,11 +9,15 @@ $script:ProjectDir = Split-Path -Parent $PSScriptRoot
 $script:GitDir = $null
 $script:TokenFile = $null
 $script:ForbiddenStrings = @()
-$script:RequiredChecks = @("Test (ubuntu-latest)", "Test (windows-latest)", "SonarCloud Code Analysis")
+$script:RequiredChecks = @("Test (ubuntu-latest)", "Test (windows-latest)")
 $script:CachedToken = $null
+# SonarCloud switch (owner, 2026-12-05): OFF by default. Turn on with SONAR_ENABLED=1 in the environment
+# or `$script:SonarEnabled = $true` in scripts/local.ps1. Off means no Sonar API calls and no Sonar check required.
+$script:SonarEnabled = ($env:SONAR_ENABLED -eq "1")
 
 $localConfig = Join-Path $PSScriptRoot "local.ps1"
 if (Test-Path $localConfig) { . $localConfig }
+if ($script:SonarEnabled) { $script:RequiredChecks += "SonarCloud Code Analysis" }
 
 # ---- output ---------------------------------------------------------------------------------
 
@@ -100,11 +104,13 @@ function Get-FailedChecks($Runs) {
 
 # $Selector is "pullRequest=3" or "branch=main".
 function Get-SonarGate([string]$Selector) {
+  if (-not $script:SonarEnabled) { return [pscustomobject]@{ status = "OK" } }  # off: gate passes, no call
   $url = "https://sonarcloud.io/api/qualitygates/project_status?projectKey=$($script:SonarKey)&$Selector"
   return (Invoke-RestMethod $url).projectStatus
 }
 
 function Show-SonarIssues([string]$Selector) {
+  if (-not $script:SonarEnabled) { return }
   $url = "https://sonarcloud.io/api/issues/search?componentKeys=$($script:SonarKey)&$Selector&resolved=false&ps=50"
   foreach ($i in (Invoke-RestMethod $url).issues) {
     Write-Bad ("[{0}/{1}] {2} {3}:{4} {5}" -f $i.type, $i.severity, $i.rule, ($i.component -replace '^.*?:', ''), $i.line, $i.message)
