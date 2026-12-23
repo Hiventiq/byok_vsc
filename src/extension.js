@@ -54,6 +54,7 @@ function activate(context) {
   const runtimes = buildServices({
     home: os.homedir(),
     codexHome: process.env.CODEX_HOME,
+    grokHome: process.env.GROK_HOME,
     platform: process.platform,
     user: os.userInfo().username,
     backupDir: path.join(context.globalStorageUri.fsPath, "backups"),
@@ -198,7 +199,7 @@ function activate(context) {
     if (saved.length) vscode.window.showInformationMessage([`Saved ${saved.join(", ")}.`, ...skipped].join(" "));
     if (problems.length) vscode.window.showErrorMessage(problems.join(" "));
     if (!saved.length && !problems.length) {
-      vscode.window.showErrorMessage("No Claude or Codex login found. Sign in with `claude login` or `codex login` first.");
+      vscode.window.showErrorMessage("No Claude, Codex or Grok login found. Sign in with `claude login`, `codex login` or `grok login` first.");
     }
     await refresh(true);
   }
