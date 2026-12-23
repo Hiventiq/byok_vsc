@@ -83,7 +83,7 @@ See "Releasing" in `README.md`. Bump `version` and add a `## <version>` section 
 
 Logins never leave the machine and must never be logged, committed or put in a test fixture:
 test data uses fake `@x.com` addresses and fake tokens only. Do not add telemetry or any
-network call beyond the Anthropic and OpenAI endpoints already used.
+network call beyond the Anthropic, OpenAI and xAI (Grok billing, `cli-chat-proxy.grok.com`) endpoints already used.
 
 ## Session name (owner rule, 2026-11-24)
 

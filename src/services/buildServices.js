@@ -7,6 +7,7 @@ const { createClaudeKeychain } = require("../data/claudeKeychain");
 const { createCodexFiles } = require("../data/codexFiles");
 const { createGrokFiles } = require("../data/grokFiles");
 const { createAnthropicApi } = require("../data/anthropicApi");
+const { createGrokApi } = require("../data/grokApi");
 const { createOpenaiApi } = require("../data/openaiApi");
 const { createVault } = require("../data/vault");
 const { createAccountService } = require("./accountService");
@@ -23,7 +24,7 @@ function buildServices({ home, codexHome, grokHome, backupDir, secrets, state, u
     files: createCodexFiles({ home, codexHome, backupDir }),
     api: createOpenaiApi(),
   });
-  const grok = createGrokProvider({ files: createGrokFiles({ home, grokHome, backupDir }) });
+  const grok = createGrokProvider({ files: createGrokFiles({ home, grokHome, backupDir }), api: createGrokApi() });
   return [
     { alwaysShow: true, service: createAccountService({ provider: claude, usageTtlMs, shared, vault: createVault({ secrets, state }) }) },
     {

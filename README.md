@@ -15,8 +15,8 @@ Standalone: one extension, no service, no Python, no database.
   tool (Claude; Codex and Grok appear once you have a login for them). Click it to switch.
   It tints amber near your limit and red when a login is dead.
 - **Sidebar** ("Hiventiq BYOK" in the Explorer): every account with usage bars
-  and reset countdowns, grouped by tool once you use more than one. Grok has no usage
-  reading, so its rows say "Usage unavailable"; auto-switch never moves to or from a Grok account.
+  and reset countdowns, grouped by tool once you use more than one. Grok shows its weekly
+  credit usage (one window, no session bar); auto-switch never moves to or from a Grok account.
 - **Auto-switch** (off by default): move to the first saved account of the same
   tool, in your sidebar order, that has room when the active one hits a
   threshold, with a cooldown. See "Which account auto-switch picks" below.
@@ -100,7 +100,7 @@ auto-switch on in only one of the two.
 **Auto-switch was on, but my account ran out before it switched. Why?**
 
 The threshold was too close to the limit for how fast you were using it. The extension
-reads usage every `hiventiqByok.pollSeconds` seconds (default 120, minimum 60, because
+reads usage every `hiventiqByok.pollSeconds` seconds (default 300, minimum 60, because
 Anthropic rate-limits the usage endpoint) and switches only on a reading at or above the
 threshold. A script or a busy session can go from the low 90s to the limit inside one
 poll, so with a threshold of 97 the first reading over the line often arrives after the
