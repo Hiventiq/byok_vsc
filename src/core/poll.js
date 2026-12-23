@@ -1,7 +1,7 @@
 "use strict";
 // Pure: the usage poll interval. Anthropic rate-limits the usage endpoint, so there is a floor.
 const MIN_POLL_SECONDS = 60;
-const DEFAULT_POLL_SECONDS = 120;
+const DEFAULT_POLL_SECONDS = 300;
 
 // Milliseconds between polls for a user-chosen number of seconds; blank or invalid -> the default.
 function pollMs(seconds) {

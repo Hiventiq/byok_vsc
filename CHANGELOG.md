@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1
+
+- Grok now shows its usage: the weekly credit percent and when it resets (Grok has one window, so no session
+  bar). The extension reads it from the same billing call the Grok CLI's own `/usage` uses
+  (`cli-chat-proxy.grok.com`), with the saved login's access token. An expired or refused token is shown as
+  "usage unavailable" and does not mark the login as signed out; the Grok CLI renews its own login.
+- The usage poll now defaults to every 300 seconds (was 120); `hiventiqByok.pollSeconds` still sets it, minimum 60.
+- Auto-switch still never moves to or from a Grok account.
+
 ## 0.5.0
 
 - Grok: a third tool next to Claude and Codex. Sign in with `grok login`, then click `+` (Save Current

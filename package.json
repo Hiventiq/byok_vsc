@@ -2,7 +2,7 @@
   "name": "hiventiq-byok",
   "displayName": "BYOK",
   "description": "Switch between your Claude Code, Codex and Grok accounts from the status bar: live usage bars, auto-switch at a threshold, no service to run. Unofficial.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "hiventiq",
   "license": "Apache-2.0",
   "repository": {
@@ -172,9 +172,9 @@
       "properties": {
         "hiventiqByok.pollSeconds": {
           "type": "number",
-          "default": 120,
+          "default": 300,
           "minimum": 60,
-          "description": "How often usage is re-read, in seconds (default 120, minimum 60). Anthropic rate-limits this endpoint, so a shorter interval can cause HTTP 429. Applies immediately."
+          "description": "How often usage is re-read, in seconds (default 300, minimum 60). Anthropic rate-limits this endpoint, so a shorter interval can cause HTTP 429. Applies immediately."
         },
         "hiventiqByok.shareWithByok": {
           "type": "boolean",

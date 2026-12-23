@@ -67,4 +67,24 @@ function parseCodexUsage(payload) {
   return out;
 }
 
-module.exports = { parseUsage, parseCodexUsage };
+// Grok: the CLI's billing reply (cli-chat-proxy.grok.com /v1/billing?format=credits). One weekly credit
+// window, no session window. Mirrors byok's grok_usage.parse_billing (Python). Null = not reported.
+function parseGrokBilling(payload) {
+  const config = payload && typeof payload === "object" ? payload.config : null;
+  if (!config || typeof config !== "object") return null;
+  const period = config.currentPeriod && typeof config.currentPeriod === "object" ? config.currentPeriod : {};
+  let pct = num(config.creditUsagePercent);
+  // Left out at the start of a week: zero used, but only when a current period says the week has begun.
+  if (pct === null && period.start) pct = 0;
+  if (pct === null) return null;
+  const weekly = !period.type || period.type === "USAGE_PERIOD_TYPE_WEEKLY";
+  const ends = period.end || config.billingPeriodEnd;
+  return {
+    session_pct: null,
+    session_resets_at: null,
+    weekly_pct: weekly ? pct : null,
+    weekly_resets_at: weekly && typeof ends === "string" ? ends : null,
+  };
+}
+
+module.exports = { parseUsage, parseCodexUsage, parseGrokBilling };

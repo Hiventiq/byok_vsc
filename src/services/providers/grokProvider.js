@@ -1,14 +1,13 @@
 "use strict";
 // Grok CLI as an account provider: ~/.grok/auth.json, a Grok subscription login. The id matches the
 // byok library's provider id (`grok-cli`) so the shared local account folder lines up.
-// The CLI refreshes its own token and shows no usage outside its own screen, so this provider
-// reports "usage unavailable" and never refreshes a stored login itself.
+// The CLI refreshes its own token, so this provider never refreshes a stored login itself; usage
+// (the weekly credit window) comes from the same billing call the CLI's /usage makes.
 const grokIdentity = require("../../core/grokIdentity");
 
-const NO_USAGE = Object.freeze({ usage_error: "Grok shows no usage here", status: 0 });
 const NO_REFRESH = Object.freeze({ error: "Grok refreshes its own login: run `grok login`", permanent: false });
 
-function createGrokProvider({ files }) {
+function createGrokProvider({ files, api }) {
   return {
     id: "grok-cli",
     label: "Grok",
@@ -26,7 +25,7 @@ function createGrokProvider({ files }) {
     discriminatorOf: () => "",
     detailOf: () => "",
 
-    fetchUsage: async () => ({ ...NO_USAGE }),
+    fetchUsage: (creds) => api.fetchUsage(creds),
     refresh: async () => ({ ...NO_REFRESH }),
     applyIdentity() {},
   };
