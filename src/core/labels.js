@@ -24,8 +24,8 @@ function withAliases(accounts, aliases) {
   return accounts.map((a) => ({ ...a, name: byKey.get(String(a.key || a.email).toLowerCase()) || "" }));
 }
 
-const PROVIDER_ICON = { "claude-code": "$(account)", codex: "$(terminal)" };
-const LOGIN_COMMAND = { "claude-code": "claude login", codex: "codex login" };
+const PROVIDER_ICON = { "claude-code": "$(account)", codex: "$(terminal)", "grok-cli": "$(sparkle)" };
+const LOGIN_COMMAND = { "claude-code": "claude login", codex: "codex login", "grok-cli": "grok login" };
 
 const DEFAULT_PROVIDER = Object.freeze({ id: "claude-code", label: "Claude" });
 

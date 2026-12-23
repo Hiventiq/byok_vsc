@@ -1,8 +1,8 @@
 {
   "name": "hiventiq-byok",
   "displayName": "BYOK",
-  "description": "Switch between your Claude Code and Codex accounts from the status bar: live usage bars, auto-switch at a threshold, no service to run. Unofficial.",
-  "version": "0.4.2",
+  "description": "Switch between your Claude Code, Codex and Grok accounts from the status bar: live usage bars, auto-switch at a threshold, no service to run. Unofficial.",
+  "version": "0.5.0",
   "publisher": "hiventiq",
   "license": "Apache-2.0",
   "repository": {
@@ -21,6 +21,7 @@
     "claude",
     "claude code",
     "codex",
+    "grok",
     "openai",
     "accounts",
     "switcher",

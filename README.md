@@ -1,32 +1,34 @@
 # BYOK
 
-By Hiventiq. Switch between your Claude Code and Codex accounts from VS Code.
+By Hiventiq. Switch between your Claude Code, Codex and Grok accounts from VS Code.
 Standalone: one extension, no service, no Python, no database.
 
-> **Unofficial.** Not affiliated with, endorsed by, or sponsored by Anthropic or
-> OpenAI. "Claude" is a trademark of Anthropic; "Codex" and "ChatGPT" are
-> trademarks of OpenAI. This extension reads and writes the Claude Code and Codex
-> CLIs' own login files on your machine and calls the same unofficial usage
+> **Unofficial.** Not affiliated with, endorsed by, or sponsored by Anthropic,
+> OpenAI or xAI. "Claude" is a trademark of Anthropic; "Codex" and "ChatGPT" are
+> trademarks of OpenAI; "Grok" is a trademark of xAI. This extension reads and writes the
+> Claude Code, Codex and Grok CLIs' own login files on your machine and calls the same unofficial usage
 > endpoints those tools use; those can change without notice. Check each vendor's
 > terms for your plan before switching accounts. Your logins never leave your
 > machine: they are stored in VS Code's SecretStorage.
 
 - **Status bar**: the live account and its usage, one item per
-  tool (Claude; Codex appears once you have a Codex login). Click it to switch.
+  tool (Claude; Codex and Grok appear once you have a login for them). Click it to switch.
   It tints amber near your limit and red when a login is dead.
 - **Sidebar** ("Hiventiq BYOK" in the Explorer): every account with usage bars
-  and reset countdowns, grouped by tool once you use both.
+  and reset countdowns, grouped by tool once you use more than one. Grok has no usage
+  reading, so its rows say "Usage unavailable"; auto-switch never moves to or from a Grok account.
 - **Auto-switch** (off by default): move to the first saved account of the same
   tool, in your sidebar order, that has room when the active one hits a
   threshold, with a cooldown. See "Which account auto-switch picks" below.
 
 ## Español
 
-**BYOK** (de Hiventiq) te permite cambiar entre tus cuentas de Claude Code y Codex sin salir de
+**BYOK** (de Hiventiq) te permite cambiar entre tus cuentas de Claude Code, Codex y Grok sin salir de
 VS Code. Es una sola extensión: no necesita ningún servicio, ni Python, ni base de datos.
 
 - **Barra de estado**: muestra la cuenta activa y su uso actual, un elemento por herramienta
-  (Claude; Codex aparece cuando tienes una sesión de Codex). Haz clic para cambiar de cuenta.
+  (Claude; Codex y Grok aparecen cuando tienes una sesión de cada uno). Haz clic para cambiar de cuenta.
+  Grok no muestra uso, y el cambio automático nunca mueve una cuenta de Grok.
   Se vuelve ámbar cerca del límite y roja cuando una sesión ya no es válida.
 - **Barra lateral** ("Hiventiq BYOK" en el Explorador): todas tus cuentas con barras de uso y
   cuentas regresivas hasta el reinicio, agrupadas por herramienta si usas las dos.
@@ -37,11 +39,11 @@ VS Code. Es una sola extensión: no necesita ningún servicio, ni Python, ni bas
   eliges el orden en que el cambio automático las prueba.
 
 Cómo funciona: la extensión lee y escribe los archivos de inicio de sesión que las propias CLI de
-Claude Code y Codex guardan en tu equipo, y consulta los mismos puntos de uso que esas
+Claude Code, Codex y Grok guardan en tu equipo, y consulta los mismos puntos de uso que esas
 herramientas. Tus sesiones nunca salen de tu equipo: se guardan en el SecretStorage de VS Code.
 
-> **No oficial.** No está afiliada, respaldada ni patrocinada por Anthropic ni por OpenAI.
-> "Claude" es una marca de Anthropic; "Codex" y "ChatGPT" son marcas de OpenAI. Los puntos de
+> **No oficial.** No está afiliada, respaldada ni patrocinada por Anthropic, OpenAI ni xAI.
+> "Claude" es una marca de Anthropic; "Codex" y "ChatGPT" son marcas de OpenAI; "Grok" es una marca de xAI. Los puntos de
 > uso que consulta no son oficiales y pueden cambiar sin aviso. Revisa los términos de cada
 > proveedor para tu plan antes de cambiar de cuenta.
 
@@ -108,7 +110,7 @@ there are two or three polls of headroom.
 
 Two more things to check:
 
-- A Claude or Codex session that is already running keeps the login it started with. The
+- A Claude, Codex or Grok session that is already running keeps the login it started with. The
   switch rewrites the stored login, so only sessions started after it use the new
   account. A script should start a new session per task, or restart after a switch.
 - The switch runs inside VS Code. If VS Code was closed or asleep while the script ran,
@@ -135,12 +137,12 @@ From a `.vsix` (a GitHub Release asset, or your own `npm run package` build):
 
     code --install-extension hiventiq-byok-<version>.vsix --force
 
-Then reload the window (**Developer: Reload Window**). You also need the Claude Code
-and/or Codex CLI installed and signed in at least once.
+Then reload the window (**Developer: Reload Window**). You also need the Claude Code,
+Codex and/or Grok CLI installed and signed in at least once.
 
 ## Use
 
-1. Sign in the normal way (`claude login` and/or `codex login`), then click `+`
+1. Sign in the normal way (`claude login`, `codex login` and/or `grok login`), then click `+`
    in the sidebar (**Save Current Login**). It saves the live login of every tool
    that has one and names any tool whose login it could not find.
 2. Repeat for each account (sign in as the next one, click `+`).
@@ -150,8 +152,8 @@ If a login you just made does not show up, run **Hiventiq BYOK: Refresh Usage** 
 refresh icon in the sidebar title bar) or reload the window; the extension re-reads the
 CLI files on every poll (`hiventiqByok.pollSeconds`, default 2 minutes).
 
-After a switch, start a new Claude conversation (or restart the Codex session) or
-reload the window: both tools read their login when a session starts.
+After a switch, start a new Claude conversation (or restart the Codex or Grok session) or
+reload the window: the tools read their login when a session starts.
 
 Some plans have only one usage window (for example weekly only); the extension
 shows only the windows the account actually has.
@@ -163,7 +165,11 @@ On macOS Claude Code keeps that login in the login keychain instead (item
 `Claude Code-credentials`); the extension reads and writes the item through the
 `security` tool and falls back to the file only when there is no item. Codex:
 `~/.codex/auth.json` (or `$CODEX_HOME/auth.json`). Codex must store its login in that
-file (its default); a Codex login kept in the OS keychain is not supported.
+file (its default); a Codex login kept in the OS keychain is not supported. Grok:
+`~/.grok/auth.json` (or `$GROK_HOME/auth.json`). A Grok sign-in with no email on it (one made
+through an X account) is named `grok-` and the first 8 characters of its user id; rename it with
+the pencil. The extension never calls xAI: the Grok CLI refreshes its own login, and Grok shows no
+usage to read.
 
 Saved logins are kept in VS Code's SecretStorage (encrypted by your OS). Before every
 switch it backs the files up (newest 10 kept; a keychain login is copied to a file in
@@ -190,7 +196,7 @@ unofficial endpoints those tools use themselves.
 ## Privacy
 
 Your logins never leave your machine: they are stored in VS Code's SecretStorage
-(encrypted by your OS), in the Claude/Codex CLIs' own files, and (unless turned off) in
+(encrypted by your OS), in the Claude/Codex/Grok CLIs' own files, and (unless turned off) in
 the owner-only folder shared with the byok library, at the same protection level as the
 CLIs' own credential files. The only network
 calls go to Anthropic (`api.anthropic.com`, `console.anthropic.com`) and OpenAI

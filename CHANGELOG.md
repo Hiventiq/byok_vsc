@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+
+- Grok: a third tool next to Claude and Codex. Sign in with `grok login`, then click `+` (Save Current
+  Login); Grok gets its own status bar item and sidebar group once it has a login. The extension reads
+  and writes the Grok CLI's own login file, `~/.grok/auth.json` (or `$GROK_HOME/auth.json`), backing it
+  up before every switch, and keeps the saved logins in VS Code's SecretStorage like the others.
+- A Grok sign-in that carries no email (one made through an X account) is named `grok-` and the first 8
+  characters of its user id; the pencil renames it.
+- Grok shows no usage, so its rows say "Usage unavailable" and auto-switch never moves to or from a Grok
+  account. The extension makes no network call for Grok: the Grok CLI refreshes its own login.
+- Saved Grok accounts are shared with the Hiventiq byok library (0.8.0 and later, provider `grok-cli`)
+  through the same per-user folder as Claude and Codex.
+
 ## 0.4.2
 
 - New extension icon: the gold honeycomb BYOK badge, transparent outside the ring.
